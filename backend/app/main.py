@@ -19,6 +19,7 @@ from .routes import (
     calendar_router,
     approvals_router,
     admin_router,
+    video_router,
 )
 
 
@@ -84,3 +85,4 @@ app.include_router(assets_router)
 app.include_router(calendar_router)
 app.include_router(approvals_router)
 app.include_router(admin_router)
+app.include_router(video_router)

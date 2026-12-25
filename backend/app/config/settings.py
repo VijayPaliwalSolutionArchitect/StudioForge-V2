@@ -42,6 +42,25 @@ class Settings(BaseSettings):
     local_model: str = "qwen2.5:14b"
     monthly_budget_usd: float = 250.0
 
+    # Video Engine (merged from SAVS + AVCA + ABCA_V2)
+    video_ffmpeg_path: str = "ffmpeg"          # system ffmpeg preferred; falls back to imageio-ffmpeg bundle
+    video_ffprobe_path: str = "ffprobe"
+    video_media_dir: str = "backend/media"     # rendered finals + job workspaces
+    video_render_tier: str = "local"           # local (zero-key, default) | composer (AVCA L4)
+    video_default_brand: str = "shivamtech"
+    video_default_style: str = "reel"          # reel | explainer | broadcast | brand_story
+    video_width: int = 1080
+    video_height: int = 1920
+    video_fps: int = 24
+    video_zoom_rate: float = 0.012
+    video_max_beat_sec: float = 4.6            # Goldie pacing: no static shot > ~5s
+    video_xfade_sec: float = 0.35
+    video_tts_voice: str = "en-US-ChristopherNeural"
+    video_tts_rate: str = "+0%"
+    video_burn_captions: bool = True
+    video_pexels_key: str = ""                 # ABCA_V2 b-roll sourcing (optional; empty = owned images only)
+    local_model: str = "qwen2.5:14b"
+
     class Config:
         env_prefix = "STUDIOFORGE_"
         case_sensitive = False
